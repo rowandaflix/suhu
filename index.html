@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Suhu - Celsius, Fahrenheit, Kelvin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .conversion-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .input-section, .result-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a6491;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 1.1rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            color: #4a6491;
+            font-size: 1.2rem;
+        }
+        
+        .input-with-icon input, .input-with-icon select {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-with-icon input:focus, .input-with-icon select:focus {
+            border-color: #4a6491;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+        }
+        
+        .convert-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #4a6491, #2c3e50);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .convert-btn:hover {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .convert-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .result-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #4a6491;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .result-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .temp-unit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+        
+        .temp-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a2980;
+        }
+        
+        .info-section {
+            background-color: #f0f7ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid #26d0ce;
+        }
+        
+        .info-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .formula-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .formula-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .formula-title {
+            font-weight: 600;
+            color: #4a6491;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        
+        .temperature-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .scale-item {
+            flex: 1;
+            min-width: 200px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .scale-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4a6491;
+        }
+        
+        .scale-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .scale-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+        
+        @media (max-width: 768px) {
+            .conversion-card {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .temperature-scale {
+                flex-direction: column;
+            }
+            
+            .formula-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .highlight {
+            color: #1a2980;
+            font-weight: 700;
+        }
+        
+        .example {
+            font-style: italic;
+            color: #4a6491;
+            margin-top: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #f8f9fa;
+            color: #666;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reset-btn:hover {
+            background-color: #f0f0f0;
+            border-color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-thermometer-half"></i> Konversi Suhu</h1>
+            <p class="subtitle">Konversi antara Celsius, Fahrenheit, Kelvin, dan Reamur dengan mudah dan akurat</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="conversion-card">
+                <div class="input-section">
+                    <h2 class="section-title"><i class="fas fa-pen"></i> Input Suhu</h2>
+                    
+                    <div class="input-group">
+                        <label for="temperatureValue">Nilai Suhu:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-temperature-high"></i>
+                            <input type="number" id="temperatureValue" placeholder="Masukkan nilai suhu" step="0.01">
+                        </div>
+                        <p class="example">Contoh: 100, 37.5, -10</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="temperatureUnit">Satuan Suhu:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-balance-scale"></i>
+                            <select id="temperatureUnit">
+                                <option value="celsius">Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                                <option value="kelvin">Kelvin (K)</option>
+                                <option value="reamur">Reamur (°Ré)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="convert-btn" id="convertBtn">
+                        <i class="fas fa-sync-alt"></i> Konversi Suhu
+                    </button>
+                    
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="result-section">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Hasil Konversi</h2>
+                    
+                    <div class="results-container">
+                        <div class="result-item">
+                            <div class="temp-unit">
+                                <i class="fas fa-temperature-high" style="color: #e74c3c;"></i>
+                                <span>Celsius (°C)</span>
+                            </div>
+                            <div class="temp-value" id="celsiusResult">-</div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="temp-unit">
+                                <i class="fas fa-temperature-high" style="color: #3498db;"></i>
+                                <span>Fahrenheit (°F)</span>
+                            </div>
+                            <div class="temp-value" id="fahrenheitResult">-</div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="temp-unit">
+                                <i class="fas fa-temperature-high" style="color: #9b59b6;"></i>
+                                <span>Kelvin (K)</span>
+                            </div>
+                            <div class="temp-value" id="kelvinResult">-</div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <div class="temp-unit">
+                                <i class="fas fa-temperature-high" style="color: #2ecc71;"></i>
+                                <span>Reamur (°Ré)</span>
+                            </div>
+                            <div class="temp-value" id="reamurResult">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2 class="info-title"><i class="fas fa-info-circle"></i> Rumus Konversi Suhu</h2>
+                <p>Berikut adalah rumus yang digunakan untuk mengkonversi antar satuan suhu:</p>
+                
+                <div class="formula-list">
+                    <div class="formula-item">
+                        <div class="formula-title">Celsius ke Fahrenheit</div>
+                        <div class="formula">°F = (°C × 9/5) + 32</div>
+                    </div>
+                    
+                    <div class="formula-item">
+                        <div class="formula-title">Fahrenheit ke Celsius</div>
+                        <div class="formula">°C = (°F - 32) × 5/9</div>
+                    </div>
+                    
+                    <div class="formula-item">
+                        <div class="formula-title">Celsius ke Kelvin</div>
+                        <div class="formula">K = °C + 273.15</div>
+                    </div>
+                    
+                    <div class="formula-item">
+                        <div class="formula-title">Kelvin ke Celsius</div>
+                        <div class="formula">°C = K - 273.15</div>
+                    </div>
+                    
+                    <div class="formula-item">
+                        <div class="formula-title">Celsius ke Reamur</div>
+                        <div class="formula">°Ré = °C × 4/5</div>
+                    </div>
+                    
+                    <div class="formula-item">
+                        <div class="formula-title">Reamur ke Celsius</div>
+                        <div class="formula">°C = °Ré × 5/4</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="temperature-scale">
+                <div class="scale-item">
+                    <div class="scale-icon">
+                        <i class="fas fa-temperature-low"></i>
+                    </div>
+                    <div class="scale-name">Celsius (°C)</div>
+                    <div class="scale-desc">Skala suhu yang paling umum digunakan di dunia. Titik beku air adalah 0°C dan titik didih adalah 100°C pada tekanan atmosfer standar.</div>
+                </div>
+                
+                <div class="scale-item">
+                    <div class="scale-icon">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="scale-name">Fahrenheit (°F)</div>
+                    <div class="scale-desc">Digunakan terutama di Amerika Serikat. Titik beku air adalah 32°F dan titik didih adalah 212°F pada tekanan atmosfer standar.</div>
+                </div>
+                
+                <div class="scale-item">
+                    <div class="scale-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="scale-name">Kelvin (K)</div>
+                    <div class="scale-desc">Satuan suhu dalam Sistem Internasional (SI). Nol mutlak (0 K) adalah suhu terendah yang mungkin dicapai. Tidak menggunakan simbol derajat.</div>
+                </div>
+                
+                <div class="scale-item">
+                    <div class="scale-icon">
+                        <i class="fas fa-temperature-quarter"></i>
+                    </div>
+                    <div class="scale-name">Reamur (°Ré)</div>
+                    <div class="scale-desc">Digunakan di beberapa bagian Eropa. Titik beku air adalah 0°Ré dan titik didih adalah 80°Ré pada tekanan atmosfer standar.</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Aplikasi Konversi Suhu © 2023 | Konversi akurat antara Celsius, Fahrenheit, Kelvin, dan Reamur</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elemen DOM
+        const temperatureValue = document.getElementById('temperatureValue');
+        const temperatureUnit = document.getElementById('temperatureUnit');
+        const convertBtn = document.getElementById('convertBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const celsiusResult = document.getElementById('celsiusResult');
+        const fahrenheitResult = document.getElementById('fahrenheitResult');
+        const kelvinResult = document.getElementById('kelvinResult');
+        const reamurResult = document.getElementById('reamurResult');
+        
+        // Fungsi untuk mengkonversi suhu
+        function convertTemperature() {
+            // Ambil nilai input
+            const inputValue = parseFloat(temperatureValue.value);
+            const inputUnit = temperatureUnit.value;
+            
+            // Validasi input
+            if (isNaN(inputValue)) {
+                alert("Masukkan nilai suhu yang valid!");
+                temperatureValue.focus();
+                return;
+            }
+            
+            let celsius, fahrenheit, kelvin, reamur;
+            
+            // Konversi dari unit input ke Celsius terlebih dahulu
+            switch(inputUnit) {
+                case 'celsius':
+                    celsius = inputValue;
+                    break;
+                case 'fahrenheit':
+                    celsius = (inputValue - 32) * 5/9;
+                    break;
+                case 'kelvin':
+                    celsius = inputValue - 273.15;
+                    break;
+                case 'reamur':
+                    celsius = inputValue * 5/4;
+                    break;
+                default:
+                    celsius = inputValue;
+            }
+            
+            // Konversi dari Celsius ke semua unit lainnya
+            fahrenheit = (celsius * 9/5) + 32;
+            kelvin = celsius + 273.15;
+            reamur = celsius * 4/5;
+            
+            // Tampilkan hasil dengan pembulatan 2 angka di belakang koma
+            celsiusResult.textContent = celsius.toFixed(2);
+            fahrenheitResult.textContent = fahrenheit.toFixed(2);
+            kelvinResult.textContent = kelvin.toFixed(2);
+            reamurResult.textContent = reamur.toFixed(2);
+            
+            // Tambahkan efek visual pada hasil
+            highlightResults();
+        }
+        
+        // Fungsi untuk memberikan efek visual pada hasil
+        function highlightResults() {
+            const results = [celsiusResult, fahrenheitResult, kelvinResult, reamurResult];
+            
+            // Reset semua hasil
+            results.forEach(result => {
+                result.style.color = "#1a2980";
+                result.style.transform = "scale(1)";
+            });
+            
+            // Tentukan hasil yang sesuai dengan unit input
+            const inputUnit = temperatureUnit.value;
+            let selectedResult;
+            
+            switch(inputUnit) {
+                case 'celsius':
+                    selectedResult = celsiusResult;
+                    break;
+                case 'fahrenheit':
+                    selectedResult = fahrenheitResult;
+                    break;
+                case 'kelvin':
+                    selectedResult = kelvinResult;
+                    break;
+                case 'reamur':
+                    selectedResult = reamurResult;
+                    break;
+            }
+            
+            // Highlight hasil yang sesuai dengan input
+            if (selectedResult) {
+                selectedResult.style.color = "#e74c3c";
+                selectedResult.style.transform = "scale(1.1)";
+                selectedResult.style.transition = "all 0.3s";
+            }
+        }
+        
+        // Fungsi untuk mereset semua input dan hasil
+        function resetAll() {
+            temperatureValue.value = "";
+            temperatureUnit.value = "celsius";
+            celsiusResult.textContent = "-";
+            fahrenheitResult.textContent = "-";
+            kelvinResult.textContent = "-";
+            reamurResult.textContent = "-";
+            
+            // Reset warna hasil
+            const results = [celsiusResult, fahrenheitResult, kelvinResult, reamurResult];
+            results.forEach(result => {
+                result.style.color = "#1a2980";
+                result.style.transform = "scale(1)";
+            });
+            
+            temperatureValue.focus();
+        }
+        
+        // Fungsi untuk mengisi contoh nilai berdasarkan unit yang dipilih
+        function setExampleValue() {
+            const unit = temperatureUnit.value;
+            let exampleValue = "";
+            
+            switch(unit) {
+                case 'celsius':
+                    exampleValue = "37"; // Suhu tubuh normal
+                    break;
+                case 'fahrenheit':
+                    exampleValue = "98.6"; // Suhu tubuh normal
+                    break;
+                case 'kelvin':
+                    exampleValue = "310.15"; // Suhu tubuh normal
+                    break;
+                case 'reamur':
+                    exampleValue = "29.6"; // Suhu tubuh normal
+                    break;
+            }
+            
+            temperatureValue.placeholder = `Contoh: ${exampleValue} (suhu tubuh normal)`;
+        }
+        
+        // Event listener untuk tombol konversi
+        convertBtn.addEventListener('click', convertTemperature);
+        
+        // Event listener untuk tombol reset
+        resetBtn.addEventListener('click', resetAll);
+        
+        // Event listener untuk input value (konversi otomatis saat tekan Enter)
+        temperatureValue.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                convertTemperature();
+            }
+        });
+        
+        // Event listener untuk perubahan unit
+        temperatureUnit.addEventListener('change', setExampleValue);
+        
+        // Event listener untuk halaman dimuat
+        window.addEventListener('load', function() {
+            setExampleValue();
+            
+            // Isi dengan contoh nilai dan konversi
+            temperatureValue.value = "100";
+            convertTemperature();
+        });
+        
+        // Fungsi konversi tambahan untuk referensi cepat
+        function quickConversions() {
+            // Titik penting dalam berbagai skala suhu
+            const importantTemps = [
+                {desc: "Titik didih air", celsius: 100, fahrenheit: 212, kelvin: 373.15, reamur: 80},
+                {desc: "Titik beku air", celsius: 0, fahrenheit: 32, kelvin: 273.15, reamur: 0},
+                {desc: "Suhu tubuh normal", celsius: 37, fahrenheit: 98.6, kelvin: 310.15, reamur: 29.6},
+                {desc: "Nol mutlak", celsius: -273.15, fahrenheit: -459.67, kelvin: 0, reamur: -218.52},
+                {desc: "Suhu ruangan", celsius: 25, fahrenheit: 77, kelvin: 298.15, reamur: 20}
+            ];
+            
+            console.log("Konversi Suhu Penting:");
+            importantTemps.forEach(temp => {
+                console.log(`${temp.desc}: ${temp.celsius}°C = ${temp.fahrenheit}°F = ${temp.kelvin}K = ${temp.reamur}°Ré`);
+            });
+        }
+        
+        // Panggil fungsi untuk menampilkan konversi penting di konsol
+        quickConversions();
+    </script>
+</body>
+</html>
